@@ -1,2 +1,5 @@
-# ellie-poitras-portfolio
-Portfolio of Ellie Poitras, student at UNC Chapel Hill pursuing a career in clean energy
+# Ellie Poitras | Portfolio
+
+Student at UNC Chapel Hill pursuing a career in clean energy.
+
+Live site: https://ellie-poitras.github.io/ellie-poitras-portfolio/
