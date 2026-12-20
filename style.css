@@ -1,0 +1,332 @@
+/* ==========================================================
+   Portfolio stylesheet
+   Palette: whites, greys, light blue
+   Edit the variables below to retheme the whole site.
+   ========================================================== */
+
+:root {
+  --white: #ffffff;
+  --paper: #f8fafb;
+  --grey-100: #eff2f5;
+  --grey-300: #d3d9df;
+  --grey-500: #8b95a1;
+  --grey-700: #55606c;
+  --ink: #29313a;
+  --blue-100: #e8f3fb;
+  --blue-300: #b7d9f2;
+  --blue-500: #8ec5ea;
+  --blue-link: #2c6e9c; /* darker blue so links stay readable on white */
+
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --page: 62rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--blue-link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--white);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* ---------- Header / navigation ---------- */
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-300);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.site-header .inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0.9rem var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+
+.site-nav a {
+  color: var(--grey-700);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.98rem;
+}
+.site-nav a:hover { color: var(--ink); border-bottom-color: var(--grey-300); }
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--blue-500);
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) 4rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.8rem, 8vw, 4.75rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 1.25rem; }
+h3 { font-size: 1.55rem; margin-bottom: 0.35rem; }
+
+p { margin: 0 0 1.1rem; }
+
+.lede {
+  font-size: 1.25rem;
+  color: var(--grey-700);
+  max-width: 36rem;
+  margin-top: 1.25rem;
+}
+
+.page-head { margin-bottom: 3rem; }
+
+.prose { max-width: 38rem; }
+
+section + section { margin-top: 4rem; }
+
+/* ---------- Home hero (contour lines nod to mapmaking) ---------- */
+
+.hero {
+  position: relative;
+  padding: clamp(1rem, 4vw, 2.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 2rem;
+  isolation: isolate;
+}
+
+.hero .contours {
+  position: absolute;
+  right: -4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(62%, 34rem);
+  height: auto;
+  z-index: -1;
+  fill: none;
+  stroke: var(--blue-300);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+.hero .contours .peak { fill: var(--blue-100); stroke: none; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--grey-300);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.button:hover { border-color: var(--blue-500); background: var(--blue-100); }
+.button.primary { background: var(--blue-300); border-color: var(--blue-300); }
+.button.primary:hover { background: var(--blue-500); border-color: var(--blue-500); }
+
+/* ---------- About ---------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 3rem;
+  align-items: start;
+}
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--grey-100);
+  border: 1px solid var(--grey-300);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--grey-500);
+  font-size: 0.9rem;
+}
+
+.facts { list-style: none; padding: 0; margin: 1.5rem 0 0; font-size: 0.98rem; }
+.facts li { padding: 0.55rem 0; border-top: 1px solid var(--grey-300); color: var(--grey-700); }
+.facts li strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Resume ---------- */
+
+.resume-actions { margin-top: 1.5rem; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--grey-300);
+}
+.entry:last-child { border-bottom: 1px solid var(--grey-300); }
+
+.entry .when { color: var(--grey-700); font-size: 0.95rem; padding-top: 0.2rem; }
+.entry .role { font-weight: 600; margin: 0; }
+.entry .org { color: var(--grey-700); margin: 0 0 0.5rem; }
+.entry ul { margin: 0; padding-left: 1.1rem; }
+.entry li { margin-bottom: 0.3rem; }
+
+.skills { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.6rem 2rem; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; color: var(--grey-700); }
+
+/* ---------- Project lists (research, GIS, writing) ---------- */
+
+.project {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--grey-300);
+}
+.project:last-of-type { border-bottom: 1px solid var(--grey-300); }
+
+.project.no-image { grid-template-columns: minmax(0, 1fr); }
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  background:
+    linear-gradient(135deg, var(--blue-100), var(--grey-100));
+  border: 1px solid var(--grey-300);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--grey-500);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.meta { color: var(--grey-700); font-size: 0.95rem; margin: 0 0 0.9rem; }
+
+.tags { list-style: none; padding: 0; margin: 0.25rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li {
+  background: var(--blue-100);
+  color: var(--grey-700);
+  border-radius: 999px;
+  padding: 0.1rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Writing sample ---------- */
+
+.excerpt {
+  border-left: 3px solid var(--blue-300);
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  margin: 1.25rem 0;
+  max-width: 38rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--grey-300);
+  background: var(--white);
+  color: var(--grey-700);
+  font-size: 0.95rem;
+}
+.site-footer .inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 720px) {
+  .about-grid,
+  .project,
+  .entry,
+  .skills { grid-template-columns: minmax(0, 1fr); }
+
+  .about-grid { gap: 2rem; }
+  .portrait { max-width: 15rem; }
+  .hero .contours { width: 85%; right: -20%; opacity: 0.7; }
+  .entry .when { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Print (so the resume page prints cleanly) ---------- */
+
+@media print {
+  .site-header, .site-footer, .resume-actions { display: none; }
+  body { background: #fff; }
+  main { padding: 0; }
+}
